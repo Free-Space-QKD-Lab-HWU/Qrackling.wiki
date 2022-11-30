@@ -54,9 +54,15 @@ then the state at the next time step is due only to noise $u$, $X_{(t+1)}=u$.
 ### Properties of this observer
 - This is a dramatically simplified Kalman filter because it has an identity state evolution matrix
 - We would expect the process noise $u$ to be uncorrelated in x and y, so $U$ should be diagonal. Similarly, we would expect $w$ to be uncorrelated in x and y, so $W$ should be diagonal. Therefore, we anticipate $P$ being diagonal throughout, representing an ellipse of uncertainty aligned with the x,y axes on the imaging plane.
--  there are to possible cases of dominance.
-    - If $||U||≫||W||$ then process noise dominates over measurement noise and we trust the measurements exactly. In this limit $\hat{X}_{(t|t)}=\hat{X}_{(t|t−1)}+ν_t$.
-    - If $|(|W|)|≫|(|U|)|$  then measurement noise dominates over process noise and we do not trust the measurements. In this limit $\hat{X}_{(t|t)}=\hat{X}_{(t|t−1)}$.
+-  There are to possible cases of dominance.
+    - If $||U||≫||W||$ then process noise dominates over measurement noise and we trust the measurements exactly. In this limit
+
+$$\hat{X}_{(t|t)}\rightarrow\hat{X}_{(t|t−1)} + \nu_{t}$$
+
+-
+    - If $||W||≫||U||$ then measurement noise dominates over process noise and we do not trust the measurements. In this limit
+
+$$\hat{X}_{(t|t)}\rightarrow\hat{X}_{(t|t-1)}$$
 
 ## Innovation probability distribution
 The innovation
