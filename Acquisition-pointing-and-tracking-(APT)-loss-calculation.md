@@ -77,7 +77,7 @@ $$E[APT \ loss_t] = \frac{FOV^2}{FOV^2 + \sigma^2}$$
 ## Receiver telescope pointing
 The receiver telescope pointing jitter is generally simpler. The FOV of the receiver telescope either contains the transmitter, or does not. If it does, then no loss is incurred. If it does not, then no signal is received and loss is 100%. In other words, receiver pointing jitter is another random variable:
 
-$$Receiver \ APT  \loss (\underline{e})= \begin{cases}
+$$Receiver \ APT  \ loss (\underline{e})= \begin{cases}
 1 & |\underline{e}|\leq\frac{FOV_r}{2}\\
 0 & |\underline{e}|>\frac{FOV_r}{2}\\
 \end{cases}$$
