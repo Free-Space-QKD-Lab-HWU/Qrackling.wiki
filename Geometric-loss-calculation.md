@@ -1,7 +1,6 @@
-# Geometric loss
 Geometric loss is the loss caused by the inevitable spreading of the signal beam as it travels through space down to earth. Although the beam is also spread (probabilistically) by pointing errors and atmospheric turbulence, these contributions are considered separately.
 
-## Gaussian beam
+# Gaussian beam
 Geometric loss can be calculated using the normalised beam profile (the beam profile with unity power). For a gaussian beam, this is described as
 
 $$f(\underline{r}) = \frac{1}{2\pi w^2} exp(-\frac{|\underline{r}|}{2w^2})$$
@@ -12,7 +11,7 @@ For a long (satellite) link, it is reasonable to assume that the receiver telesc
 
 $$Geometric \ Loss \approx f(\underline{0})\times A_{receiver} = \frac{1}{2\pi w^2} \ \pi \left(\frac{d_t}{2}\right)^2$$
 
-## Flat-top beam
+# Flat-top beam
 A flat-top beam is a simpler case, with the normalised intensity profile simply being uniform over a circle with half-width $w$.
 
 $$f(\underline{r}) = \frac{1}{\pi w^2}$$
