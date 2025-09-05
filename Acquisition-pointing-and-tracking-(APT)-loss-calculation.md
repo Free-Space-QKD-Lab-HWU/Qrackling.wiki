@@ -94,7 +94,7 @@ $$E[APT \ loss_r] = 1 - \int_{e=\frac{FOV_r}{2}}^{\infty} \int_{\phi=0}^{\infty}
 
 $$E[APT \ loss_r] = 1 - \frac{1}{\sigma^2}\int_{e=\frac{FOV_r}{2}}^{\infty} \exp\left(-\frac{e^2}{2\sigma^2}\right) e de$$
 
-Using a special case of the substitution above $ a = \frac{e}{\sqrt{2}\sigma} $
+Using a special case of the substitution above $$a = \frac{e}{\sqrt{2}\sigma}$$
 
 $$E[APT \ loss_r] = 1 - \int_{a=\frac{FOV_r}{2\sqrt{2}\sigma}}^{\infty} a \exp(-a^2) da$$
 
