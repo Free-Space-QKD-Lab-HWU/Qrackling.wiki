@@ -1,22 +1,23 @@
-# Geometric Loss
-In principle, geometric loss represents the spreading of an optical beam over a channel, resulting in not all of the transmitted light being incident at the detector. The conceptual relationship underpinning geometric loss is 
+# Geometric loss
+Geometric loss is the loss caused by the inevitable spreading of the signal beam as it travels through space down to earth. Although the beam is also spread (probabilistically) by pointing errors and atmospheric turbulence, these contributions are considered separately.
 
-$$Loss = \frac{1}{transmitted \ power}\int_{receiver \ area} transmitter \ intensity(\mathbf{x}) dA$$
+## Gaussian beam
+Geometric loss can be calculated using the normalised beam profile (the beam profile with unity power). For a gaussian beam, this is described as
 
-This integral must be simplified to be tractable in simulation. Luckily, for common optical arrangements, these simplifications exist.
+$$f(\underline{r}) = \frac{1}{2\pi w^2} exp(-\frac{|\underline{r}|}{2w^2})$$
 
-## Flat-top beams
-Flat-top beams have uniform intensity over a well-defined (in our case, circular) beam area. If the beam area includes the receiver (which it should, see "Acquisition, pointing and tracking (APT) loss calculation"). Then the above integral simplifies to
+Where $w = \frac{FOV_t \ l}{2} + \frac{d_t}{2}$ is the beam half-width at the receiver, depending on the transmitter field of view $FOV_t$, the link range $l$ and transmitter telescope diameter $d_t$.
 
-$$Loss = \frac{receiver \ area}{beam \ area}$$
+For a long (satellite) link, it is reasonable to assume that the receiver telescope diameter $d_r$ is much smaller than the beam width at the receiver $w$. In this case, it is valid to approximate the intensity at the receiver by a constant value. For geometric loss, we assume pointing is perfect, so we can use
 
-In turn, the beam area can be related to the link range $l$, the beam divergence angle $\omega_{FT}$ and the transmitter telescope diameter $T$ by noting that $beam \ diameter \ at \ receiver = T + \omega_{FT} l$. The receiver diameter $D$ drives the receiver area in a similar way.
+$$Geometric \ Loss \approx f(\underline{0})\times A_{receiver} = \frac{1}{2\pi w^2} \ \pi \left(\frac{d_t}{2}\right)^2$$
 
-$$Loss = \frac{D^2}{(T + \omega_{FT} l)^2}$$
+## Flat-top beam
+A flat-top beam is a simpler case, with the normalised intensity profile simply being uniform over a circle with half-width $w$.
 
-## Gaussian Beams
-Gaussian beams have an intensity profile which is nonzero everywhere (although clearly this is only ever approximated in reality). Nonetheless, this means that the concept of *beam area* has less meaning. Instead, we have only a measure of how 'spread' the beam is, $\omega_{G}$, the angle at which intensity decays to $\frac{1}{e^2}$ its maximum value.
+$$f(\underline{r}) = \frac{1}{\pi w^2}$$
 
-The derivation of the result for the geometric loss of a gaussian beam is performed in more detail in "Acquisition, pointing and tracking (APT) loss calculation". We use the result
+So that geometric loss is given by
 
-$$Loss = \frac{\sqrt{\pi}}{8}\frac{D^2}{(T + \omega_{G} l)^2}$$
+$$Geometric \ Loss \approx f(\underline{0})\times A_{receiver} = \frac{\pi \left(\frac{d_r}{2}\right)^2}{\pi w^2}$$
+
