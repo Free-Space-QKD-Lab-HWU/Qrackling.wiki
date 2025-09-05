@@ -40,7 +40,7 @@ $$APT \ loss (\underline{e}) = \frac{f(\underline{e} l)}{f(\underline{0})}$$
 
 Where l is the link loss, which for paraxial (small) pointing errors $\underline{e}$ converts pointing error angle into distance. APT is therefore a random variable. For link modelling, this is not useful, we need the expected APT loss.
 
-$$ Expected \ transmitter APT \ loss = E[APT \ loss_t] = \int\int  \frac{f(\underline{e} l)}{f(\underline{0})} P(\underline{e}) dA $$
+$$ Expected \ transmitter \ APT \ loss = E[APT \ loss_t] = \int\int  \frac{f(\underline{e} l)}{f(\underline{0})} P(\underline{e}) dA $$
 
 Where here the area integral is over the space of possible pointing errors $\underline{e}$, i.e. the domain of $P(\underline{e})$.
 
@@ -77,7 +77,7 @@ $$E[APT \ loss_t] = \frac{FOV^2}{FOV^2 + \sigma^2}$$
 ## Receiver telescope pointing
 The receiver telescope pointing jitter is generally simpler. The FOV of the receiver telescope either contains the transmitter, or does not. If it does, then no loss is incurred. If it does not, then no signal is received and loss is 100%. In other words, receiver pointing jitter is another random variable:
 
-$$Receiver APT loss (\underline)= \begin{cases}
+$$Receiver \ APT  \loss (\underline{e})= \begin{cases}
 1 & |\underline{e}|\leq\frac{FOV_r}{2}\\
 0 & |\underline{e}|>\frac{FOV_r}{2}\\
 \end{cases}$$
